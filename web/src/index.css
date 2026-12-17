@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@source "./**/*.{ts,tsx}";
+@source "../index.html";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --font-sans: "Geist Variable", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+  --radius-2xl: calc(var(--radius) + 4px);
+  --radius-3xl: calc(var(--radius) + 6px);
+}
+
+/* scope lite — same instrument-panel palette as lemon: cool steel white, electric blue accent */
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.983 0.006 245);
+  --foreground: oklch(0.21 0.032 258);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.032 258);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.032 258);
+  --primary: oklch(0.58 0.19 255);
+  --primary-foreground: oklch(0.99 0.005 250);
+  --brand: oklch(0.58 0.19 255);
+  --brand-foreground: oklch(0.99 0.005 250);
+  --brand-soft: oklch(0.94 0.04 245);
+  --secondary: oklch(0.955 0.012 250);
+  --secondary-foreground: oklch(0.26 0.03 258);
+  --muted: oklch(0.96 0.01 250);
+  --muted-foreground: oklch(0.51 0.025 255);
+  --accent: oklch(0.94 0.035 240);
+  --accent-foreground: oklch(0.24 0.04 258);
+  --destructive: oklch(0.58 0.22 27);
+  --border: oklch(0.9 0.014 250);
+  --input: oklch(0.87 0.016 250);
+  --ring: oklch(0.66 0.17 250);
+  --sidebar: oklch(0.972 0.008 245);
+  --sidebar-foreground: oklch(0.24 0.03 258);
+  --sidebar-primary: oklch(0.58 0.19 255);
+  --sidebar-primary-foreground: oklch(0.99 0.005 250);
+  --sidebar-accent: oklch(0.93 0.035 245);
+  --sidebar-accent-foreground: oklch(0.24 0.045 258);
+  --sidebar-border: oklch(0.895 0.014 250);
+  --sidebar-ring: oklch(0.66 0.17 250);
+}
+
+:root.dark {
+  --background: oklch(0.155 0.021 262);
+  --foreground: oklch(0.955 0.008 240);
+  --card: oklch(0.196 0.023 260);
+  --card-foreground: oklch(0.955 0.008 240);
+  --popover: oklch(0.212 0.024 260);
+  --popover-foreground: oklch(0.955 0.008 240);
+  --primary: oklch(0.83 0.15 195);
+  --primary-foreground: oklch(0.15 0.035 262);
+  --brand: oklch(0.83 0.15 195);
+  --brand-foreground: oklch(0.15 0.035 262);
+  --brand-soft: oklch(0.3 0.05 225);
+  --secondary: oklch(0.25 0.022 260);
+  --secondary-foreground: oklch(0.94 0.01 240);
+  --muted: oklch(0.24 0.02 260);
+  --muted-foreground: oklch(0.7 0.022 250);
+  --accent: oklch(0.28 0.045 245);
+  --accent-foreground: oklch(0.96 0.01 240);
+  --destructive: oklch(0.68 0.19 25);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.78 0.14 195);
+  --sidebar: oklch(0.18 0.021 262);
+  --sidebar-foreground: oklch(0.93 0.01 240);
+  --sidebar-primary: oklch(0.83 0.15 195);
+  --sidebar-primary-foreground: oklch(0.15 0.035 262);
+  --sidebar-accent: oklch(0.27 0.04 245);
+  --sidebar-accent-foreground: oklch(0.96 0.01 240);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.78 0.14 195);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    background-color: var(--sidebar);
+    color: var(--foreground);
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 35%, transparent);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--foreground) 18%, transparent) transparent;
+  }
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle blue aurora behind the top of the work area — the lemon "powered" cue. */
+.sl-aurora {
+  background: radial-gradient(
+    ellipse 55% 100% at 50% 0%,
+    color-mix(in oklch, var(--primary) 10%, transparent),
+    transparent 70%
+  );
+}
+
+.sl-dotgrid {
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--foreground) 9%, transparent) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@keyframes sl-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sl-pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sl-slide-in {
+  from { opacity: 0.4; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes sl-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.sl-overlay { animation: sl-fade-in 0.16s ease-out; }
+.sl-dialog { animation: sl-pop-in 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+.sl-sheet { animation: sl-slide-in 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+
+.sl-skeleton {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--muted) 70%, transparent) 25%,
+    color-mix(in oklch, var(--muted-foreground) 10%, transparent) 37%,
+    color-mix(in oklch, var(--muted) 70%, transparent) 63%
+  );
+  background-size: 400% 100%;
+  animation: sl-shimmer 1.6s ease infinite;
+}
+
+/* sonner toast inherits our design tokens */
+:root {
+  --normal-bg: var(--popover);
+  --normal-border: var(--border);
+  --normal-text: var(--popover-foreground);
+}

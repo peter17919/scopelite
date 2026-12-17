@@ -1,0 +1,18 @@
+# runtime
+data/
+server.log
+demo-target.log
+scopelite
+
+# build caches
+.gocache/
+.gomodcache/
+.npmcache/
+.tailwindcss/
+web/node_modules/
+web/dist/
+dist/
+e2e/node_modules/
+
+recovery/
+.DS_Store
