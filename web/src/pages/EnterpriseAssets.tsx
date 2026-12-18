@@ -1142,7 +1142,7 @@ export default function EnterpriseAssetsPage() {
                   </div>
                 </div>
 
-                <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6">
+                <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5">
                   <MiniStat
                     label="根域名"
                     value={currentTree.enterprise.roots.length}
@@ -1162,11 +1162,6 @@ export default function EnterpriseAssetsPage() {
                     label="端口"
                     value={currentTree.enterprise.counts.ports}
                     onClick={() => openStat('ports', currentTree.roots, currentTree.enterprise.name)}
-                  />
-                  <MiniStat
-                    label="服务"
-                    value={currentTree.enterprise.counts.services}
-                    onClick={() => openStat('services', currentTree.roots, currentTree.enterprise.name)}
                   />
                   <MiniStat
                     label="URL"
